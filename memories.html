@@ -144,7 +144,13 @@ body { background: radial-gradient(ellipse at 50% 20%, #4d1535 0%, #2a0a1a 55%, 
     <a href="finale.html">Finale</a>
   </div>
 </nav>
-<div id="music-player"><button id="play-btn" onclick="toggleMusic()">▶</button><span class="note">♪</span><span class="music-label">Our Song</span></div>
+
+<audio id="bg-audio" src="song.mp3" loop></audio>
+<div id="music-player">
+  <button id="play-btn" onclick="toggleMusic()">▶</button>
+  <span class="note">♪</span>
+  <span class="music-label">Our Song</span>
+</div>
 
 <!-- MODAL -->
 <div id="modal-overlay" onclick="closeModal(event)">
@@ -187,12 +193,10 @@ const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target
 
 // ── Memories data ── 
 const memories = [
-  {photo:'bh1.jpeg', msg:'That morning when the sky turned pink and gold — I looked at you and thought, this is exactly where I want to be.', date:'A magical morning', color:'#e07fa0' },
-  {photo:'bh2.jpeg', title:'You ', msg:'Being with you. I remember thinking I\'d never been this happy.', date:'A delicious night', color:'#c7679a'},
-  {photo:'bh3.jpeg',  title:'Screaming Together', msg:'Hands in the air, hearts racing — with you even the terrifying things feel like the best adventures.', date:'The best kind of scared', color:'#d4589c' },
-  {photo:'bh4.jpeg',  title:'Dancing in the Rain', msg:'We got completely soaked and laughed the whole way home. That\'s when I knew this was something real.', date:'A rainy, perfect day', color:'#b05a9a' },
-  {photo:'bh5.jpeg', title:'Lazy Sunday Mornings', msg:'Coffee, blankets, and nowhere to be. My favourite kind of day has always been a quiet one with you.', date:'Every Sunday', color:'#e87a9a' },
-  {photo:'bh6.jpeg',  title:'Midnight Talks', msg:'The things we\'ve talked about under the stars — those are my most treasured conversations with anyone, ever.', date:'Under the stars', color:'#9b6dd1' },
+  {photo:'bh1.jpeg',title:"Safe in Your Arms", msg:"Wherever your arms are, that's home. Nothing in the world feels better than being held by you.", date:'A magical morning', color:'#e07fa0' },
+  {photo:'bh2.jpeg', title:'That Look You Give Me', msg:"The way you look at me in this moment — like I'm the only person in the world — is something I never want to forget.", date:'A delicious night', color:'#c7679a'},
+  {photo:'bh3.jpeg',  title:'Just You and Me', msg:'In a world full of noise, you are my quiet. My favourite place has always been right here, close to you.', date:'The best kind of scared', color:'#d4589c' },
+  {photo:'bh6.jpeg',  title:'Us', msg:'With you I became US', date:'Under the stars', color:'#9b6dd1' },
   {photo:'bh7.jpeg', title:'Celebrating You', msg:'Watching you smile on the days that are all about you fills me with more joy than I know what to do with.', date:'Your special days', color:'#c060b0' },
   {photo:'bh8.jpeg', title:'The First "I Love You"', msg:'That moment changed everything. Three words I\'d never meant more in my life. I still mean them more every day.', date:'The most important day', color:'#8a3fa6' },
 ];

@@ -107,7 +107,13 @@ body { background: radial-gradient(ellipse at 50% 40%, #3f1230 0%, #2a0a1a 55%, 
     <a href="finale.html">Finale</a>
   </div>
 </nav>
-<div id="music-player"><button id="play-btn" onclick="toggleMusic()">▶</button><span class="note">♪</span><span class="music-label">Our Song</span></div>
+
+<audio id="bg-audio" src="song.mp3" loop></audio>
+<div id="music-player">
+  <button id="play-btn" onclick="toggleMusic()">▶</button>
+  <span class="note">♪</span>
+  <span class="music-label">Our Song</span>
+</div>
 
 <div class="page-wrap">
   <div class="cd-page">
@@ -164,7 +170,18 @@ body { background: radial-gradient(ellipse at 50% 40%, #3f1230 0%, #2a0a1a 55%, 
 const sf=document.getElementById('starfield');
 for(let i=0;i<180;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.4+0.4;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;sf.appendChild(s);}
 const pe=['🌸','✿','❀','🌺'];for(let i=0;i<10;i++){const p=document.createElement('div');p.className='petal';p.textContent=pe[Math.floor(Math.random()*pe.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;document.body.appendChild(p);}
-let playing=false;function toggleMusic(){playing=!playing;document.getElementById('play-btn').textContent=playing?'⏸':'▶';}
+let playing = false;
+function toggleMusic() {
+  const audio = document.getElementById('bg-audio');
+  if (playing) {
+    audio.pause();
+    document.getElementById('play-btn').textContent = '▶';
+  } else {
+    audio.play();
+    document.getElementById('play-btn').textContent = '⏸';
+  }
+  playing = !playing;
+}
 const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.12});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
 
 // ── SET YOUR DATE HERE ── (Year, Month-1, Day, Hour, Minute)

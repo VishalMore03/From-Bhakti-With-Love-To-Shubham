@@ -15,6 +15,7 @@
   </div>
 </nav>
 
+<audio id="bg-audio" src="song.mp3" loop></audio>
 <div id="music-player">
   <button id="play-btn" onclick="toggleMusic()">▶</button>
   <span class="note">♪</span>
@@ -39,8 +40,18 @@ for(let i=0;i<12;i++){
   document.body.appendChild(p);
 }
 // Music toggle
-let playing=false;
-function toggleMusic(){ playing=!playing; document.getElementById('play-btn').textContent=playing?'⏸':'▶'; }
+let playing = false;
+function toggleMusic() {
+  const audio = document.getElementById('bg-audio');
+  if (playing) {
+    audio.pause();
+    document.getElementById('play-btn').textContent = '▶';
+  } else {
+    audio.play();
+    document.getElementById('play-btn').textContent = '⏸';
+  }
+  playing = !playing;
+}
 // Reveal observer
 const revObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.12});
 document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));
