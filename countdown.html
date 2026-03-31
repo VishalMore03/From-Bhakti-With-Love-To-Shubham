@@ -206,7 +206,7 @@ function toggleMusic() {
 const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.12});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
 
 // ── SET YOUR DATE HERE ── (Year, Month-1, Day, Hour, Minute)
-const START = new Date(2025, 12, 6, 0, 0, 0);
+const START = new Date(2025, 11, 6, 0, 0, 0);
 
 function tick(){
   const now=new Date(), diff=now-START;
