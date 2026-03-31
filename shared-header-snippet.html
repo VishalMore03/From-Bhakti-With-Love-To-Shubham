@@ -1,0 +1,49 @@
+<!-- shared-header.html snippet – paste inside <body> of each page -->
+<div id="starfield"></div>
+
+<nav>
+  <a class="nav-brand" href="index.html">For You 💜 Shubham</a>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="memories.html">Memories</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="countdown.html">Countdown</a>
+    <a href="finale.html">Finale</a>
+  </div>
+</nav>
+
+<div id="music-player">
+  <button id="play-btn" onclick="toggleMusic()">▶</button>
+  <span class="note">♪</span>
+  <span class="music-label">Our Song</span>
+</div>
+
+<script>
+// Starfield
+const sf=document.getElementById('starfield');
+for(let i=0;i<180;i++){
+  const s=document.createElement('div'); s.className='star';
+  const sz=Math.random()*2.4+0.4;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;
+  sf.appendChild(s);
+}
+// Petals
+const petalEmoji=['🌸','✿','❀','🌺','💮'];
+for(let i=0;i<12;i++){
+  const p=document.createElement('div'); p.className='petal';
+  p.textContent=petalEmoji[Math.floor(Math.random()*petalEmoji.length)];
+  p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;font-size:${Math.random()*0.8+0.7}rem;`;
+  document.body.appendChild(p);
+}
+// Music toggle
+let playing=false;
+function toggleMusic(){ playing=!playing; document.getElementById('play-btn').textContent=playing?'⏸':'▶'; }
+// Reveal observer
+const revObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(r=>revObs.observe(r));
+// Mark active nav
+document.querySelectorAll('.nav-links a').forEach(a=>{if(a.getAttribute('href')===location.pathname.split('/').pop()||(!location.pathname.split('/').pop()&&a.getAttribute('href')==='index.html'))a.classList.add('active');});
+</script>

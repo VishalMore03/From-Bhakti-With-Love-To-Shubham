@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Love Quiz 💫</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body { background: radial-gradient(ellipse at 40% 60%, #3d1030 0%, #2a0a1a 55%, #150510 100%); }
+
+.quiz-page { padding:40px 24px 80px; max-width:560px; width:100%; }
+
+.quiz-card {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(220,120,160,0.18);
+  border-radius:24px; padding:clamp(28px,5vw,44px);
+  box-shadow:0 8px 60px rgba(180,60,100,0.18);
+  backdrop-filter:blur(6px);
+}
+
+.q-progress { display:flex; gap:6px; margin-bottom:28px; }
+.q-pip { flex:1; height:3px; border-radius:3px; background:rgba(200,100,140,0.15); transition:background 0.4s; }
+.q-pip.done { background:var(--pink-mid); }
+.q-pip.active { background:var(--pink-soft); }
+
+.q-num { font-size:0.7rem; letter-spacing:3px; color:var(--pink-mid); text-transform:uppercase; margin-bottom:10px; }
+.q-text { font-family:'Cormorant Garamond',serif; font-size:clamp(1.3rem,3vw,1.65rem); color:var(--star-white); margin-bottom:26px; line-height:1.35; }
+
+.q-options { display:flex; flex-direction:column; gap:11px; }
+.q-opt {
+  padding:14px 20px; border-radius:14px;
+  border:1px solid rgba(220,120,160,0.2);
+  background:rgba(192,84,122,0.05);
+  color:var(--pink-soft); cursor:pointer;
+  font-family:'Quicksand',sans-serif; font-size:0.92rem;
+  transition:all 0.25s; text-align:left; width:100%;
+}
+.q-opt:hover:not(:disabled) { background:rgba(192,84,122,0.18); border-color:var(--pink-soft); transform:translateX(4px); }
+.q-opt.correct { background:rgba(80,200,120,0.14); border-color:#80e6a0; color:#a8f0c0; }
+.q-opt.wrong   { background:rgba(220,80,100,0.14); border-color:#f09090; color:#ffb0b0; }
+
+.q-feedback { margin-top:16px; font-family:'Dancing Script',cursive; font-size:1.15rem; color:var(--pink-soft); min-height:26px; }
+
+.q-next {
+  margin-top:22px; padding:12px 38px; border-radius:50px;
+  border:1.5px solid var(--pink-soft); background:transparent;
+  color:var(--pink-soft); cursor:pointer; font-family:'Quicksand',sans-serif;
+  font-size:0.82rem; letter-spacing:2px; text-transform:uppercase; transition:all 0.3s;
+  display:none;
+}
+.q-next:hover { background:var(--pink-soft); color:var(--bg-base); }
+
+/* Result */
+.quiz-result { text-align:center; }
+.result-big { font-size:4rem; margin-bottom:12px; animation:bounce-in 0.6s ease; }
+@keyframes bounce-in{ 0%{transform:scale(0)} 60%{transform:scale(1.2)} 100%{transform:scale(1)} }
+.result-score { font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--pink-soft); margin-bottom:10px; }
+.result-msg { font-family:'Dancing Script',cursive; font-size:1.3rem; color:rgba(244,184,204,0.8); line-height:1.5; }
+.result-restart {
+  margin-top:28px; padding:12px 36px; border-radius:50px;
+  border:1.5px solid var(--pink-soft); background:transparent;
+  color:var(--pink-soft); cursor:pointer; font-family:'Quicksand',sans-serif;
+  font-size:0.82rem; letter-spacing:2px; text-transform:uppercase; transition:all 0.3s;
+}
+.result-restart:hover { background:var(--pink-soft); color:var(--bg-base); }
+
+.nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:36px; }
+</style>
+</head>
+<body>
+<div id="starfield"></div>
+<nav>
+  <a class="nav-brand" href="index.html">For You 💜 Shubham</a>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="memories.html">Memories</a>
+    <a href="quiz.html" class="active">Quiz</a>
+    <a href="countdown.html">Countdown</a>
+    <a href="finale.html">Finale</a>
+  </div>
+</nav>
+<div id="music-player"><button id="play-btn" onclick="toggleMusic()">▶</button><span class="note">♪</span><span class="music-label">Our Song</span></div>
+
+<div class="page-wrap">
+  <div class="quiz-page">
+    <p class="section-label reveal">✦ how well do you know us? ✦</p>
+    <h2 class="section-title reveal">The <em>Love Quiz</em></h2>
+
+    <div class="quiz-card reveal" id="quiz-card">
+      <div id="quiz-inner"></div>
+    </div>
+
+    <div class="nav-row reveal">
+      <a class="btn-outline" href="memories.html">← Memories</a>
+      <a class="btn-outline" href="countdown.html">Countdown →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const sf=document.getElementById('starfield');
+for(let i=0;i<180;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.4+0.4;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;sf.appendChild(s);}
+const pe=['🌸','✿','❀','🌺'];for(let i=0;i<10;i++){const p=document.createElement('div');p.className='petal';p.textContent=pe[Math.floor(Math.random()*pe.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;document.body.appendChild(p);}
+let playing=false;function toggleMusic(){playing=!playing;document.getElementById('play-btn').textContent=playing?'⏸':'▶';}
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.12});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+
+const questions=[
+  {q:"Our first date was on?",opts:["30 Nov 25","29 Nov 25","1 Dec 25","28 Nov 25"],correct:0,fb:"🌸!"},
+  {q:"What's my absolute favourite thing to do with you?",opts:["Watch movies all day","Cook together","Just talk for hours","Go on spontaneous drives"],correct:2,fb:"💜 Yes! Talking to you is my favourite thing in the world!"},
+  {q:"What do I love most about your smile?",opts:["It's rare and precious","It lights up the whole room","It makes me forget everything","All of the above"],correct:3,fb:"✨ All of it. Every single thing about your smile."},
+  {q:"If our love were a season, what would it be?",opts:["Spring — always blooming","Summer — warm and bright","Autumn — golden and deep","All seasons, endlessly"],correct:3,fb:"🌟 Every season, because my love for you doesn't stop."},
+  {q:"What's the one thing I'd never trade?",opts:["Our late night conversations","The way you look at me","Every memory we've made","You. Just you."],correct:3,fb:"💜 You. I'd never trade you for anything in any universe."},
+];
+
+let qIdx=0, score=0;
+function renderQ(){
+  const el=document.getElementById('quiz-inner');
+  if(qIdx>=questions.length){
+    const pct=Math.round((score/questions.length)*100);
+    el.innerHTML=`<div class="quiz-result">
+      <div class="result-big">${pct>=80?'💜':pct>=60?'🌸':'✨'}</div>
+      <div class="result-score">${score} / ${questions.length}</div>
+      <div class="result-msg">${pct>=80?'You know our love story perfectly, my darling 💜':pct>=60?'You know us so well — and I love that 🌸':'It doesn\'t matter — I love you endlessly no matter what ✨'}</div>
+      <button class="result-restart" onclick="restart()">Try Again ✦</button>
+    </div>`;
+    return;
+  }
+  const q=questions[qIdx];
+  const pips=questions.map((_,i)=>`<div class="q-pip ${i<qIdx?'done':i===qIdx?'active':''}"></div>`).join('');
+  el.innerHTML=`
+    <div class="q-progress">${pips}</div>
+    <p class="q-num">Question ${qIdx+1} of ${questions.length}</p>
+    <p class="q-text">${q.q}</p>
+    <div class="q-options">${q.opts.map((o,i)=>`<button class="q-opt" onclick="answer(${i})">${o}</button>`).join('')}</div>
+    <p class="q-feedback" id="qfb"></p>
+    <button class="q-next" id="qnext" onclick="nextQ()">Next Question →</button>
+  `;
+}
+function answer(i){
+  const q=questions[qIdx];
+  document.querySelectorAll('.q-opt').forEach(o=>o.setAttribute('disabled',''));
+  document.querySelectorAll('.q-opt')[q.correct].classList.add('correct');
+  if(i!==q.correct)document.querySelectorAll('.q-opt')[i].classList.add('wrong');
+  else score++;
+  document.getElementById('qfb').textContent=q.fb;
+  document.getElementById('qnext').style.display='inline-block';
+}
+function nextQ(){qIdx++;renderQ();}
+function restart(){qIdx=0;score=0;renderQ();}
+renderQ();
+</script>
+</body>
+</html>

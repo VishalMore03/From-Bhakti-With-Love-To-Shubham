@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Our Memories 🎈</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body { background: radial-gradient(ellipse at 50% 20%, #4d1535 0%, #2a0a1a 55%, #150510 100%); }
+
+.mem-page { padding:40px 24px 80px; width:100%; max-width:900px; }
+
+/* ── BALLOON FIELD ── */
+.balloon-field {
+  position:relative; min-height:520px; width:100%;
+  display:flex; flex-wrap:wrap; gap:0;
+  align-items:flex-end; justify-content:center;
+  padding-bottom:30px;
+}
+
+.balloon-wrap {
+  position:relative; display:inline-flex; flex-direction:column;
+  align-items:center; cursor:pointer;
+  margin:0 14px;
+  animation: float-balloon var(--dur,4s) ease-in-out infinite var(--dly,0s);
+  transform-origin:bottom center;
+}
+@keyframes float-balloon {
+  0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}
+  50%{transform:translateY(-18px) rotate(calc(var(--rot,0deg) * -1))}
+}
+
+.balloon-body {
+  width:var(--bw,70px); height:calc(var(--bw,70px) * 1.22);
+  border-radius:50% 50% 50% 50% / 40% 40% 60% 60%;
+  background:var(--bc,#e07fa0);
+  position:relative;
+  box-shadow:inset -8px -8px 20px rgba(0,0,0,0.2), inset 4px 4px 12px rgba(255,255,255,0.25);
+  transition:transform 0.1s;
+}
+.balloon-body::before {
+  content:''; position:absolute;
+  top:18%; left:22%; width:20%; height:28%;
+  border-radius:50%; background:rgba(255,255,255,0.35);
+  transform:rotate(-30deg);
+}
+.balloon-knot {
+  width:8px; height:10px;
+  background:var(--bc,#e07fa0);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  margin-top:-1px;
+}
+.balloon-string {
+  width:1px; height:55px;
+  background:rgba(200,160,180,0.35);
+  margin-top:2px;
+}
+.balloon-num {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:300;
+  color:rgba(255,255,255,0.85); pointer-events:none;
+}
+
+/* Pop animation */
+.balloon-wrap.popping .balloon-body {
+  animation:pop-scale 0.25s ease forwards;
+}
+@keyframes pop-scale{
+  0%{transform:scale(1)} 40%{transform:scale(1.25)} 100%{transform:scale(0); opacity:0;}
+}
+.balloon-wrap.popped .balloon-body,
+.balloon-wrap.popped .balloon-knot,
+.balloon-wrap.popped .balloon-string { display:none; }
+
+/* Confetti burst */
+.conf-piece {
+  position:fixed; pointer-events:none; z-index:999;
+  font-size:1.2rem;
+  animation:conf-fly var(--cd,1.5s) ease forwards;
+}
+@keyframes conf-fly{
+  0%{transform:translate(0,0) rotate(0);opacity:1}
+  100%{transform:translate(var(--cx,40px),var(--cy,-120px)) rotate(var(--cr,360deg));opacity:0}
+}
+
+/* ── MEMORY MODAL ── */
+#modal-overlay {
+  position:fixed; inset:0; z-index:500;
+  background:rgba(10,3,14,0.75); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity 0.4s;
+  padding:20px;
+}
+#modal-overlay.show { opacity:1; pointer-events:all; }
+.modal-card {
+  background:linear-gradient(145deg,#3d1028,#2a0a1a);
+  border:1px solid rgba(220,120,160,0.3);
+  border-radius:24px; padding:clamp(24px,5vw,44px);
+  max-width:440px; width:100%;
+  box-shadow:0 20px 80px rgba(180,60,100,0.4);
+  text-align:center;
+  transform:scale(0.85); transition:transform 0.4s;
+  position:relative;
+}
+#modal-overlay.show .modal-card { transform:scale(1); }
+.modal-emoji { font-size:3.5rem; margin-bottom:16px; }
+.modal-photo {
+  width:100%; max-height:200px; object-fit:cover;
+  border-radius:12px; margin-bottom:20px;
+  border:1px solid rgba(220,120,160,0.2);
+  display:none;
+}
+.modal-photo.visible { display:block; }
+.modal-title { font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--pink-soft); margin-bottom:10px; }
+.modal-msg { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.05rem; color:rgba(255,240,245,0.8); line-height:1.7; }
+.modal-date { margin-top:12px; font-size:0.72rem; letter-spacing:3px; text-transform:uppercase; color:var(--pink-mid); }
+.modal-close {
+  margin-top:24px; padding:11px 36px; border-radius:50px;
+  border:1.5px solid var(--pink-soft); background:transparent;
+  color:var(--pink-soft); cursor:pointer; font-family:'Quicksand',sans-serif;
+  font-size:0.82rem; letter-spacing:2px; text-transform:uppercase;
+  transition:all 0.3s;
+}
+.modal-close:hover { background:var(--pink-soft); color:var(--bg-base); }
+
+.progress-bar-wrap { margin-bottom:28px; }
+.progress-label { font-size:0.72rem; letter-spacing:3px; color:var(--pink-mid); margin-bottom:8px; text-transform:uppercase; }
+.progress-bar { width:100%; height:4px; background:rgba(200,100,140,0.15); border-radius:4px; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--pink-deep),var(--lavender)); border-radius:4px; transition:width 0.5s ease; }
+
+.nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:40px; }
+</style>
+</head>
+<body>
+<div id="starfield"></div>
+<nav>
+  <a class="nav-brand" href="index.html">For You 💜 Shubham</a>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="memories.html" class="active">Memories</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="countdown.html">Countdown</a>
+    <a href="finale.html">Finale</a>
+  </div>
+</nav>
+<div id="music-player"><button id="play-btn" onclick="toggleMusic()">▶</button><span class="note">♪</span><span class="music-label">Our Song</span></div>
+
+<!-- MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-card" id="modal-card">
+    <div class="modal-emoji" id="modal-emoji">🌸</div>
+    <img class="modal-photo" id="modal-photo" src="" alt="memory"/>
+    <div class="modal-title" id="modal-title">Memory Title</div>
+    <div class="modal-msg" id="modal-msg">A sweet memory lives here.</div>
+    <div class="modal-date" id="modal-date">A special day</div>
+    <button class="modal-close" onclick="closeModal()">Close ✦</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <div class="mem-page">
+    <p class="section-label reveal">✦ pop to remember ✦</p>
+    <h2 class="section-title reveal">Our <em>Memories</em></h2>
+
+    <div class="progress-bar-wrap reveal">
+      <p class="progress-label">Memories unlocked: <span id="prog-text">0 / 8</span></p>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="balloon-field" id="balloon-field"></div>
+
+    <div class="nav-row reveal">
+      <a class="btn-outline" href="letter.html">← Letter</a>
+      <a class="btn-outline" href="quiz.html">Quiz →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Starfield & petals ──
+const sf=document.getElementById('starfield');
+for(let i=0;i<180;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.4+0.4;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;sf.appendChild(s);}
+const pe=['🌸','✿','❀','🌺'];for(let i=0;i<10;i++){const p=document.createElement('div');p.className='petal';p.textContent=pe[Math.floor(Math.random()*pe.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;document.body.appendChild(p);}
+let playing=false;function toggleMusic(){playing=!playing;document.getElementById('play-btn').textContent=playing?'⏸':'▶';}
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.12});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+
+// ── Memories data ── 
+const memories = [
+  {photo:'bh1.jpeg', msg:'That morning when the sky turned pink and gold — I looked at you and thought, this is exactly where I want to be.', date:'A magical morning', color:'#e07fa0' },
+  {photo:'bh2.jpeg', title:'You ', msg:'Being with you. I remember thinking I\'d never been this happy.', date:'A delicious night', color:'#c7679a'},
+  {photo:'bh3.jpeg',  title:'Screaming Together', msg:'Hands in the air, hearts racing — with you even the terrifying things feel like the best adventures.', date:'The best kind of scared', color:'#d4589c' },
+  {photo:'bh4.jpeg',  title:'Dancing in the Rain', msg:'We got completely soaked and laughed the whole way home. That\'s when I knew this was something real.', date:'A rainy, perfect day', color:'#b05a9a' },
+  {photo:'bh5.jpeg', title:'Lazy Sunday Mornings', msg:'Coffee, blankets, and nowhere to be. My favourite kind of day has always been a quiet one with you.', date:'Every Sunday', color:'#e87a9a' },
+  {photo:'bh6.jpeg',  title:'Midnight Talks', msg:'The things we\'ve talked about under the stars — those are my most treasured conversations with anyone, ever.', date:'Under the stars', color:'#9b6dd1' },
+  {photo:'bh7.jpeg', title:'Celebrating You', msg:'Watching you smile on the days that are all about you fills me with more joy than I know what to do with.', date:'Your special days', color:'#c060b0' },
+  {photo:'bh8.jpeg', title:'The First "I Love You"', msg:'That moment changed everything. Three words I\'d never meant more in my life. I still mean them more every day.', date:'The most important day', color:'#8a3fa6' },
+];
+
+const colors=['#e07fa0','#c7679a','#d4589c','#b05a9a','#e87a9a','#9b6dd1','#c060b0','#8a3fa6'];
+const sizes=[68,80,72,88,76,70,84,74];
+const floatDurs=[3.8,4.5,3.2,5,4,3.6,4.8,3.4];
+const floatRots=['3deg','-2deg','4deg','-3deg','2deg','-4deg','3deg','-2deg'];
+const delayOffs=[0,0.5,0.2,0.8,0.3,0.6,0.1,0.9];
+
+let popped=0;
+const field=document.getElementById('balloon-field');
+
+memories.forEach((mem,i)=>{
+  const wrap=document.createElement('div');
+  wrap.className='balloon-wrap';
+  wrap.style.cssText=`--dur:${floatDurs[i]}s;--dly:-${delayOffs[i]}s;--rot:${floatRots[i]};--bw:${sizes[i]}px;--bc:${colors[i]};`;
+  wrap.innerHTML=`
+    <div class="balloon-body"><div class="balloon-num">${i+1}</div></div>
+    <div class="balloon-knot"></div>
+    <div class="balloon-string"></div>
+  `;
+  wrap.addEventListener('click',()=>popBalloon(wrap,mem,i));
+  field.appendChild(wrap);
+});
+
+function popBalloon(wrap,mem,idx){
+  if(wrap.classList.contains('popped')||wrap.classList.contains('popping'))return;
+  wrap.classList.add('popping');
+  // confetti burst
+  const rect=wrap.getBoundingClientRect();
+  const cx=rect.left+rect.width/2, cy=rect.top+rect.height/2;
+  const emojis=['💜','✨','🌸','💫','⭐'];
+  for(let j=0;j<16;j++){
+    const c=document.createElement('div');
+    c.className='conf-piece';
+    const angle=Math.random()*360;
+    const dist=80+Math.random()*80;
+    c.style.cssText=`left:${cx}px;top:${cy}px;--cx:${Math.cos(angle*Math.PI/180)*dist}px;--cy:${Math.sin(angle*Math.PI/180)*dist-80}px;--cr:${Math.random()*720-360}deg;--cd:${0.8+Math.random()*0.8}s;`;
+    c.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),2000);
+  }
+  setTimeout(()=>{
+    wrap.classList.remove('popping');
+    wrap.classList.add('popped');
+    popped++;
+    const pct=Math.round((popped/memories.length)*100);
+    document.getElementById('prog-fill').style.width=pct+'%';
+    document.getElementById('prog-text').textContent=`${popped} / ${memories.length}`;
+    showModal(mem);
+  },280);
+}
+
+function showModal(mem){
+  document.getElementById('modal-emoji').textContent=mem.emoji;
+  document.getElementById('modal-title').textContent=mem.title;
+  document.getElementById('modal-msg').textContent=mem.msg;
+  document.getElementById('modal-date').textContent=mem.date;
+  const photo=document.getElementById('modal-photo');
+  if(mem.photo){photo.src=mem.photo;photo.classList.add('visible');}
+  else{photo.src='';photo.classList.remove('visible');}
+  document.getElementById('modal-overlay').classList.add('show');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal-overlay')||e.currentTarget===document.querySelector('.modal-close'))
+  document.getElementById('modal-overlay').classList.remove('show');
+}
+</script>
+</body>
+</html>

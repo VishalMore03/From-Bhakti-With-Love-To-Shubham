@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Grand Finale 🌟</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body { background: radial-gradient(ellipse at 50% 55%, #4d1535 0%, #2a0a1a 50%, #150510 100%); }
+
+.finale-page { padding:40px 24px 100px; max-width:680px; width:100%; text-align:center; }
+
+.finale-glow {
+  position:absolute; width:600px; height:600px; border-radius:50%;
+  background:radial-gradient(circle,rgba(192,84,122,0.22),transparent 70%);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  animation:fg 5s ease-in-out infinite;
+}
+@keyframes fg{ 0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)} }
+
+.finale-pre { font-family:'Dancing Script',cursive; font-size:clamp(1rem,3vw,1.4rem); color:var(--pink-mid); margin-bottom:24px; animation:fadeUp 1s ease both; }
+.finale-title {
+  font-family:'Cormorant Garamond',serif; font-size:clamp(2.6rem,9vw,6rem);
+  font-weight:300; line-height:1.08; margin-bottom:24px;
+  animation:fadeUp 1s ease 0.2s both;
+}
+.finale-title em { font-style:italic; color:var(--pink-soft); }
+
+.hearts { font-size:clamp(1.8rem,5vw,2.8rem); letter-spacing:clamp(6px,2vw,16px); margin:20px 0;
+  animation:hb 1.6s ease-in-out infinite; }
+@keyframes hb{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+
+.finale-sub {
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.1rem,3vw,1.5rem);
+  color:rgba(244,184,204,0.75); margin:12px 0 36px;
+  animation:fadeUp 1s ease 0.4s both; line-height:1.6;
+}
+
+.love-quote {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(220,120,160,0.18);
+  border-radius:20px; padding:32px 36px; margin:32px 0;
+  animation:fadeUp 1s ease 0.5s both;
+}
+.love-quote blockquote {
+  font-family:'Cormorant Garamond',serif; font-size:clamp(1rem,2.5vw,1.25rem);
+  font-style:italic; color:rgba(255,240,245,0.85); line-height:1.8;
+}
+.love-quote cite { display:block; margin-top:14px; font-size:0.72rem; letter-spacing:3px; color:var(--pink-mid); font-style:normal; text-transform:uppercase; }
+
+.finale-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:40px; animation:fadeUp 1s ease 0.6s both; }
+
+#fireworks-canvas { position:fixed; inset:0; pointer-events:none; z-index:400; }
+
+@keyframes fadeUp{ from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+<div id="starfield"></div>
+<canvas id="fireworks-canvas"></canvas>
+<nav>
+  <a class="nav-brand" href="index.html">For You 💜 Shubham</a>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="memories.html">Memories</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="countdown.html">Countdown</a>
+    <a href="finale.html" class="active">Finale</a>
+  </div>
+</nav>
+<div id="music-player"><button id="play-btn" onclick="toggleMusic()">▶</button><span class="note">♪</span><span class="music-label">Our Song</span></div>
+
+<div class="page-wrap">
+  <div class="finale-page" style="position:relative;">
+    <div class="finale-glow"></div>
+
+    <p class="finale-pre">✦ the most important thing I want you to know ✦</p>
+    <h1 class="finale-title">You Are My<br><em>Entire Universe</em></h1>
+
+    <div class="hearts">💜 💜 💜</div>
+
+    <p class="finale-sub">
+      and I would choose you in every lifetime,<br>
+      every galaxy, every star, every version of this world 🌌
+    </p>
+
+    <div class="love-quote reveal">
+      <blockquote>
+        "I have found the one whom my soul loves. Not because you are perfect — but because with you, every imperfect moment becomes the most beautiful thing in the world. You are my favourite chapter, my softest place to land, and the greatest adventure of my life."
+      </blockquote>
+      <cite>Written for you, with all my love 💜</cite>
+    </div>
+
+    <div class="finale-btns reveal">
+      <button class="btn-outline" onclick="launchFireworks()">✦ Celebrate Us ✦</button>
+      <a class="btn-outline" href="index.html">← Back to the Beginning</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const sf=document.getElementById('starfield');
+for(let i=0;i<200;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.4+0.4;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;sf.appendChild(s);}
+const pe=['🌸','✿','❀','🌺','💜'];for(let i=0;i<14;i++){const p=document.createElement('div');p.className='petal';p.textContent=pe[Math.floor(Math.random()*pe.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;document.body.appendChild(p);}
+let playing=false;function toggleMusic(){playing=!playing;document.getElementById('play-btn').textContent=playing?'⏸':'▶';}
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.12});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+
+// ── FIREWORKS ──
+const canvas=document.getElementById('fireworks-canvas');
+const ctx=canvas.getContext('2d');
+let particles=[], animId=null, running=false;
+
+function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+window.addEventListener('resize',resize); resize();
+
+function createBurst(x,y){
+  const colors=['#e07fa0','#c0547a','#d9b8f5','#f4b8cc','#ffffff','#9b6dd1'];
+  for(let i=0;i<60;i++){
+    const angle=Math.random()*Math.PI*2;
+    const speed=Math.random()*5+2;
+    particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1,color:colors[Math.floor(Math.random()*colors.length)],r:Math.random()*3+1});
+  }
+}
+
+function animateFireworks(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles=particles.filter(p=>p.life>0.01);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.08; p.life*=0.96;
+    ctx.globalAlpha=p.life;
+    ctx.fillStyle=p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  if(running||particles.length>0) animId=requestAnimationFrame(animateFireworks);
+}
+
+function launchFireworks(){
+  running=true; particles=[];
+  let count=0;
+  const interval=setInterval(()=>{
+    const x=Math.random()*canvas.width, y=Math.random()*canvas.height*0.7;
+    createBurst(x,y); count++;
+    if(count>=10){ clearInterval(interval); running=false; }
+  },250);
+  if(!animId) animateFireworks();
+}
+
+// Auto launch on load after short delay
+setTimeout(launchFireworks, 800);
+</script>
+</body>
+</html>

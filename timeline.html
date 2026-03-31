@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Our Timeline 🌙</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body { background: radial-gradient(ellipse at 70% 50%, #451228 0%, #2a0a1a 55%, #150510 100%); }
+
+.tl-page { padding:40px 24px 80px; max-width:680px; width:100%; }
+
+.tl-wrap { position:relative; width:100%; }
+.tl-line {
+  position:absolute; left:28px; top:0; bottom:0; width:1px;
+  background:linear-gradient(180deg,transparent,var(--pink-mid) 15%,var(--pink-mid) 85%,transparent);
+  opacity:0.4;
+}
+
+.tl-item {
+  display:flex; gap:20px; margin-bottom:48px; align-items:flex-start;
+  opacity:0; transform:translateX(-24px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.tl-item.visible { opacity:1; transform:translateX(0); }
+
+.tl-dot {
+  width:58px; height:58px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg,var(--pink-deep),var(--purple-acc));
+  border:2px solid rgba(244,184,204,0.35);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.5rem;
+  box-shadow:0 0 24px rgba(192,84,122,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+  position:relative; z-index:1;
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.tl-item:hover .tl-dot { transform:scale(1.1); box-shadow:0 0 36px rgba(192,84,122,0.6); }
+
+.tl-body { padding-top:10px; flex:1; }
+.tl-tag { font-size:0.68rem; letter-spacing:3px; color:var(--pink-mid); text-transform:uppercase; margin-bottom:4px; }
+.tl-event { font-family:'Cormorant Garamond',serif; font-size:1.45rem; color:var(--star-white); margin-bottom:6px; line-height:1.2; }
+.tl-desc { font-size:0.88rem; color:rgba(200,160,180,0.65); line-height:1.65; }
+.tl-divider { width:40px; height:1px; background:rgba(220,120,160,0.25); margin:10px 0; }
+
+.nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:40px; }
+</style>
+</head>
+<body>
+<div id="starfield"></div>
+<nav>
+  <a class="nav-brand" href="index.html">For You 💜 Shubham</a>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="memories.html">Memories</a>
+    <a href="timeline.html" class="active">Timeline</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="countdown.html">Countdown</a>
+    <a href="finale.html">Finale</a>
+  </div>
+</nav>
+<div id="music-player"><button id="play-btn" onclick="toggleMusic()">▶</button><span class="note">♪</span><span class="music-label">Our Song</span></div>
+
+<div class="page-wrap">
+  <div class="tl-page">
+    <p class="section-label reveal">✦ our story ✦</p>
+    <h2 class="section-title reveal">The <em>Journey</em> So Far</h2>
+
+    <div class="tl-wrap">
+      <div class="tl-line"></div>
+
+      <div class="tl-item">
+        <div class="tl-dot">✨</div>
+        <div class="tl-body">
+          <p class="tl-tag">Chapter One</p>
+          <p class="tl-event">The Day We Met</p>
+          <div class="tl-divider"></div>
+          <p class="tl-desc">The universe conspired to put us in the same place at the same time. I had no idea that day would change everything. There you were — and everything shifted.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">💬</div>
+        <div class="tl-body">
+          <p class="tl-tag">Chapter Two</p>
+          <p class="tl-event">Our First Conversation</p>
+          <div class="tl-divider"></div>
+          <p class="tl-desc">Hours passed like minutes. I kept thinking of reasons to keep talking. I didn't want it to end, because something about you made the world feel a little brighter.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🌸</div>
+        <div class="tl-body">
+          <p class="tl-tag">Chapter Three</p>
+          <p class="tl-event">Our First Date</p>
+          <div class="tl-divider"></div>
+          <p class="tl-desc">I was nervous, you were charming, and the butterflies never really went away. By the end of the evening I knew — you were someone I wanted to keep choosing.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🌙</div>
+        <div class="tl-body">
+          <p class="tl-tag">Chapter Four</p>
+          <p class="tl-event">Our First Adventure Together</p>
+          <div class="tl-divider"></div>
+          <p class="tl-desc">Somewhere between getting a little lost and laughing too much, I realised: adventures are so much better when it's you by my side.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">💜</div>
+        <div class="tl-body">
+          <p class="tl-tag">Chapter Five</p>
+          <p class="tl-event">When I Knew I Loved You</p>
+          <div class="tl-divider"></div>
+          <p class="tl-desc">It wasn't a grand moment. Just you, being completely, effortlessly yourself. And I thought: there is nobody else in the world I'd rather be with. That was it.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🎉</div>
+        <div class="tl-body">
+          <p class="tl-tag">Chapter Six</p>
+          <p class="tl-event">The First Time I Said "I Love You"</p>
+          <div class="tl-divider"></div>
+          <p class="tl-desc">Three words that felt both terrifying and perfectly right. You smiled and I knew — this is exactly where I'm supposed to be.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🌟</div>
+        <div class="tl-body">
+          <p class="tl-tag">To Be Continued...</p>
+          <p class="tl-event">Us, Today & Always</p>
+          <div class="tl-divider"></div>
+          <p class="tl-desc">Every day with you is a new favourite chapter. Our story is still being written — and I want every page, every season, every version of it. With you. Always. 💜</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row reveal">
+      <a class="btn-outline" href="memories.html">← Memories</a>
+      <a class="btn-outline" href="quiz.html">Quiz →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const sf=document.getElementById('starfield');
+for(let i=0;i<180;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.4+0.4;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;sf.appendChild(s);}
+const pe=['🌸','✿','❀','🌺'];for(let i=0;i<10;i++){const p=document.createElement('div');p.className='petal';p.textContent=pe[Math.floor(Math.random()*pe.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;document.body.appendChild(p);}
+let playing=false;function toggleMusic(){playing=!playing;document.getElementById('play-btn').textContent=playing?'⏸':'▶';}
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.15});
+document.querySelectorAll('.tl-item, .reveal').forEach(r=>ro.observe(r));
+</script>
+</body>
+</html>

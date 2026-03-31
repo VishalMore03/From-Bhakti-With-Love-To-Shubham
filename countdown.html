@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Every Moment ⏳</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body { background: radial-gradient(ellipse at 50% 40%, #3f1230 0%, #2a0a1a 55%, #150510 100%); }
+
+.cd-page { padding:40px 24px 80px; max-width:960px; width:100%; text-align:center; }
+
+.since-label { font-family:'Dancing Script',cursive; font-size:clamp(1.2rem,3.5vw,1.7rem); color:var(--pink-soft); margin-bottom:36px; }
+
+/* ── SIDE BY SIDE LAYOUT ── */
+.cd-main {
+  display:flex; gap:clamp(20px,4vw,50px); align-items:center;
+  justify-content:center; flex-wrap:wrap; margin-bottom:40px;
+}
+
+/* Photo side */
+.cd-photo-side { flex:0 0 auto; }
+.photo-frame-wrap { position:relative; display:inline-block; }
+.photo-frame {
+  width:clamp(200px,32vw,290px); height:clamp(240px,40vw,350px);
+  border-radius:20px; overflow:hidden;
+  border:1px solid rgba(220,120,160,0.3);
+  box-shadow:0 12px 60px rgba(180,60,100,0.35), 0 0 0 6px rgba(192,84,122,0.08);
+  position:relative;
+}
+.photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+.photo-placeholder {
+  width:100%; height:100%;
+  background:linear-gradient(145deg,#3d1028,#2a0a1a);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+}
+.photo-placeholder .ph-icon { font-size:2.8rem; }
+.photo-placeholder .ph-text { font-size:0.7rem; letter-spacing:2px; color:rgba(200,120,160,0.45); text-transform:uppercase; }
+.photo-glow {
+  position:absolute; inset:-2px; border-radius:22px;
+  background:linear-gradient(135deg,rgba(192,84,122,0.4),rgba(155,109,209,0.3),rgba(192,84,122,0.4));
+  z-index:-1; filter:blur(14px); opacity:0.6;
+  animation:glow-spin 5s linear infinite;
+}
+@keyframes glow-spin{ 0%{filter:blur(14px) hue-rotate(0deg)} 100%{filter:blur(14px) hue-rotate(360deg)} }
+.photo-caption { margin-top:12px; font-family:'Dancing Script',cursive; font-size:1rem; color:rgba(244,184,204,0.55); }
+.upload-label {
+  display:block; margin-top:8px; cursor:pointer;
+  font-size:0.68rem; letter-spacing:2px; text-transform:uppercase;
+  color:var(--pink-mid); transition:color 0.3s;
+}
+.upload-label:hover { color:var(--pink-soft); }
+#photo-upload { display:none; }
+
+/* Timer side */
+.cd-timer-side { flex:1 1 260px; text-align:center; }
+
+.counters { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:22px; }
+.counter-box {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(220,120,160,0.2);
+  border-radius:16px; padding:20px 14px;
+  box-shadow:0 6px 30px rgba(180,60,100,0.12);
+  backdrop-filter:blur(6px);
+  transition:transform 0.3s, box-shadow 0.3s;
+}
+.counter-box:hover { transform:translateY(-3px); box-shadow:0 10px 40px rgba(180,60,100,0.25); }
+.counter-num {
+  font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,5vw,3rem);
+  font-weight:300; color:var(--pink-soft); line-height:1; transition:color 0.2s;
+}
+.counter-num.tick { color:var(--lavender); }
+.counter-lbl { font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--pink-mid); margin-top:8px; }
+
+.big-stat { display:flex; flex-direction:column; gap:9px; margin-bottom:22px; }
+.stat-pill {
+  background:rgba(192,84,122,0.07); border:1px solid rgba(220,120,160,0.15);
+  border-radius:12px; padding:10px 16px;
+  font-family:'Cormorant Garamond',serif; font-size:0.92rem;
+  color:rgba(244,184,204,0.7); font-style:italic; text-align:left;
+}
+.stat-pill span { color:var(--pink-soft); font-style:normal; font-weight:500; }
+.forever-msg { font-family:'Cormorant Garamond',serif; font-size:clamp(0.9rem,2vw,1.1rem); font-style:italic; color:rgba(200,160,180,0.4); }
+
+.date-note { font-size:0.68rem; letter-spacing:2px; color:rgba(200,120,160,0.28); margin-top:28px; }
+.glow-orb.o1 { width:400px;height:400px;background:radial-gradient(#c0547a,transparent);top:40%;left:50%;transform:translate(-50%,-50%); animation:orb-pulse 5s ease-in-out infinite; }
+@keyframes orb-pulse{ 0%,100%{opacity:.1} 50%{opacity:.2} }
+.nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:36px; }
+
+@media(max-width:580px){
+  .cd-main { flex-direction:column; }
+  .big-stat { flex-direction:row; flex-wrap:wrap; }
+  .stat-pill { flex:1 1 140px; text-align:center; }
+}
+</style>
+</head>
+<body>
+<div id="starfield"></div>
+<nav>
+  <a class="nav-brand" href="index.html">💜 For You</a>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="letter.html">Letter</a>
+    <a href="memories.html">Memories</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="countdown.html" class="active">Countdown</a>
+    <a href="finale.html">Finale</a>
+  </div>
+</nav>
+<div id="music-player"><button id="play-btn" onclick="toggleMusic()">▶</button><span class="note">♪</span><span class="music-label">Our Song</span></div>
+
+<div class="page-wrap">
+  <div class="cd-page">
+    <div class="glow-orb o1"></div>
+    <p class="section-label reveal">✦ time means nothing without you ✦</p>
+    <h2 class="section-title reveal">Every <em>Moment</em> Counts</h2>
+    <p class="since-label reveal">🌙 We've been together for...</p>
+
+    <div class="cd-main reveal">
+
+      <!-- PHOTO SIDE -->
+      <div class="cd-photo-side">
+        <div class="photo-frame-wrap">
+          <div class="photo-glow"></div>
+          <div class="photo-frame" id="photo-frame">
+            <div class="photo-placeholder" id="photo-placeholder">
+              <div class="ph-icon"></div>
+              <img src="firstone.jpeg" alt="">
+              <div class="ph-text"></div>
+            </div>
+            <img id="couple-photo" src="" alt="Us" style="display:none;"/>
+          </div>
+        </div>
+        <p class="photo-caption">Our first Photo together 💜</p>
+      </div>
+
+      <!-- TIMER SIDE -->
+      <div class="cd-timer-side">
+        <div class="counters">
+          <div class="counter-box"><div class="counter-num" id="c-days">---</div><div class="counter-lbl">Days</div></div>
+          <div class="counter-box"><div class="counter-num" id="c-hours">--</div><div class="counter-lbl">Hours</div></div>
+          <div class="counter-box"><div class="counter-num" id="c-mins">--</div><div class="counter-lbl">Minutes</div></div>
+          <div class="counter-box"><div class="counter-num" id="c-secs">--</div><div class="counter-lbl">Seconds</div></div>
+        </div>
+        <div class="big-stat">
+          <div class="stat-pill">approximately <span id="s-hours">—</span> hours together</div>
+          <div class="stat-pill"><span id="s-mins">—</span> minutes of memories</div>
+          <div class="stat-pill"><span id="s-kisses">—</span> moments I've smiled because of you 🌸</div>
+        </div>
+        <p class="forever-msg">...and every single second has been a gift. 💜</p>
+      </div>
+
+    </div>
+
+
+    <div class="nav-row reveal">
+      <a class="btn-outline" href="quiz.html">← Quiz</a>
+      <a class="btn-outline" href="finale.html">Finale →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const sf=document.getElementById('starfield');
+for(let i=0;i<180;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.4+0.4;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;sf.appendChild(s);}
+const pe=['🌸','✿','❀','🌺'];for(let i=0;i<10;i++){const p=document.createElement('div');p.className='petal';p.textContent=pe[Math.floor(Math.random()*pe.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;document.body.appendChild(p);}
+let playing=false;function toggleMusic(){playing=!playing;document.getElementById('play-btn').textContent=playing?'⏸':'▶';}
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.12});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+
+// ── SET YOUR DATE HERE ── (Year, Month-1, Day, Hour, Minute)
+const START = new Date(2025, 12, 6, 0, 0, 0);
+
+function tick(){
+  const now=new Date(), diff=now-START;
+  const totalSecs=Math.floor(diff/1000);
+  const days=Math.floor(totalSecs/86400);
+  const hours=Math.floor((totalSecs%86400)/3600);
+  const mins=Math.floor((totalSecs%3600)/60);
+  const secs=totalSecs%60;
+  document.getElementById('c-days').textContent=days.toLocaleString();
+  document.getElementById('c-hours').textContent=String(hours).padStart(2,'0');
+  document.getElementById('c-mins').textContent=String(mins).padStart(2,'0');
+  const secEl=document.getElementById('c-secs');
+  secEl.textContent=String(secs).padStart(2,'0');
+  secEl.classList.add('tick'); setTimeout(()=>secEl.classList.remove('tick'),200);
+  const totalHours=Math.floor(diff/3600000);
+  const totalMins=Math.floor(diff/60000);
+  document.getElementById('s-hours').textContent=totalHours.toLocaleString();
+  document.getElementById('s-mins').textContent=totalMins.toLocaleString();
+  document.getElementById('s-kisses').textContent=(days*24).toLocaleString();
+}
+tick(); setInterval(tick,1000);
+
+function loadPhoto(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=document.getElementById('couple-photo');
+    img.src=ev.target.result;
+    img.style.display='block';
+    document.getElementById('photo-placeholder').style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>

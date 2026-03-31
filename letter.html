@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>A Letter For You 💌</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body { background: radial-gradient(ellipse at 30% 30%, #4a1535 0%, #2a0a1a 60%, #1a0510 100%); }
+
+.letter-page { padding:40px 24px 80px; max-width:680px; width:100%; }
+
+.envelope-scene { position:relative; cursor:pointer; }
+.envelope-outer {
+  background:linear-gradient(145deg,#3d1028,#2a0a1a);
+  border:1px solid rgba(220,120,160,0.25);
+  border-radius:6px;
+  box-shadow:0 12px 60px rgba(180,60,100,0.3), inset 0 1px 0 rgba(220,120,160,0.1);
+  overflow:hidden;
+  transition:transform 0.5s, box-shadow 0.5s;
+}
+.envelope-outer:hover { transform:scale(1.01) rotateX(2deg); box-shadow:0 20px 80px rgba(180,60,100,0.45); }
+
+.envelope-flap-wrap { position:relative; width:100%; overflow:hidden; height:70px; }
+.envelope-flap {
+  width:100%; height:140px;
+  background:linear-gradient(160deg,#5a1840,#3a0f28);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  display:flex; align-items:flex-start; justify-content:center; padding-top:14px;
+  border-bottom:1px solid rgba(220,120,160,0.15);
+  transition:transform 0.6s ease;
+  transform-origin:top center;
+}
+.flap-open .envelope-flap { transform:rotateX(180deg); }
+.seal {
+  width:44px; height:44px; border-radius:50%;
+  background:radial-gradient(circle,#c0547a,#7a1840);
+  border:2px solid rgba(244,184,204,0.4);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem;
+  box-shadow:0 0 20px rgba(192,84,122,0.5);
+  position:absolute; top:24px; left:50%; transform:translateX(-50%);
+  transition:opacity 0.3s;
+  cursor:pointer;
+  z-index:5;
+}
+.flap-open .seal { opacity:0; pointer-events:none; }
+
+.letter-body-wrap {
+  padding:36px 40px 44px;
+  max-height:0; overflow:hidden;
+  transition:max-height 0.8s ease, padding 0.5s ease;
+}
+.flap-open .letter-body-wrap { max-height:900px; }
+
+.letter-salutation { font-family:'Dancing Script',cursive; font-size:1.8rem; color:var(--pink-soft); margin-bottom:22px; }
+.letter-body {
+  font-family:'Cormorant Garamond',serif; font-size:1.12rem;
+  line-height:2; color:rgba(255,240,245,0.88); font-style:italic;
+}
+.letter-body p { margin-bottom:18px; }
+.letter-sign { margin-top:28px; font-family:'Dancing Script',cursive; font-size:1.4rem; color:var(--pink-soft); text-align:right; }
+
+.hint-text { text-align:center; margin-top:20px; font-size:0.78rem; color:rgba(220,120,160,0.5); letter-spacing:2px; animation:pulse-hint 2s ease-in-out infinite; }
+@keyframes pulse-hint{ 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+.nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:40px; width:100%; }
+</style>
+</head>
+<body>
+<div id="starfield"></div>
+<nav>
+  <a class="nav-brand" href="index.html">💜 For You</a>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="letter.html" class="active">Letter</a>
+    <a href="memories.html">Memories</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="countdown.html">Countdown</a>
+    <a href="finale.html">Finale</a>
+  </div>
+</nav>
+<div id="music-player"><button id="play-btn" onclick="toggleMusic()">▶</button><span class="note">♪</span><span class="music-label">Our Song</span></div>
+
+<div class="page-wrap">
+  <div class="letter-page">
+    <p class="section-label reveal">✦ from my heart ✦</p>
+    <h2 class="section-title reveal">A <em>Letter</em> For You</h2>
+
+    <div class="envelope-scene reveal" id="env-scene">
+      <div class="envelope-outer" id="env">
+        <div class="envelope-flap-wrap">
+          <div class="envelope-flap"></div>
+        </div>
+        <div class="seal" onclick="openEnvelope()">💌</div>
+        <div class="letter-body-wrap">
+          <p class="letter-salutation">My dearest love,</p>
+          <div class="letter-body">
+            <p>Every time I look at the night sky, I think of you — how you've become my favourite constellation, the one I always search for first. The way you laugh, the way you care, the way you make ordinary moments feel like the most magical thing in the world.</p>
+            <p>You are my calm in the chaos, my warmth in the cold, my home no matter where I am. Before you, I didn't know that love could feel this gentle and this powerful at the same time.</p>
+            <p>I made this little corner of the universe just for you, because you deserve the whole world — and if I could, I'd give you every star in it. You are my favourite person, my greatest adventure, and the best thing that has ever happened to me.</p>
+            <p>Thank you for being exactly who you are. I love you — endlessly, completely, always. 💜</p>
+          </div>
+          <p class="letter-sign">Forever yours 🌙</p>
+        </div>
+      </div>
+    </div>
+    <p class="hint-text" id="hint">✦ tap the seal to open ✦</p>
+
+    <div class="nav-row reveal">
+      <a class="btn-outline" href="index.html">← Home</a>
+      <a class="btn-outline" href="memories.html">Memories →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const sf=document.getElementById('starfield');
+for(let i=0;i<180;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.4+0.4;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;sf.appendChild(s);}
+const pe=['🌸','✿','❀','🌺'];for(let i=0;i<10;i++){const p=document.createElement('div');p.className='petal';p.textContent=pe[Math.floor(Math.random()*pe.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;document.body.appendChild(p);}
+let playing=false;function toggleMusic(){playing=!playing;document.getElementById('play-btn').textContent=playing?'⏸':'▶';}
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.12});document.querySelectorAll('.reveal').forEach(r=>ro.observe(r));
+function openEnvelope(){
+  document.getElementById('env').classList.add('flap-open');
+  document.getElementById('hint').style.opacity='0';
+}
+</script>
+</body>
+</html>
