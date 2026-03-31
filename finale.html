@@ -110,14 +110,35 @@ body { background: radial-gradient(ellipse at 50% 55%, #4d1535 0%, #2a0a1a 50%, 
 const sf=document.getElementById('starfield');
 for(let i=0;i<200;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.4+0.4;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;--delay:-${(Math.random()*6).toFixed(1)}s;`;sf.appendChild(s);}
 const pe=['🌸','✿','❀','🌺','💜'];for(let i=0;i<14;i++){const p=document.createElement('div');p.className='petal';p.textContent=pe[Math.floor(Math.random()*pe.length)];p.style.cssText=`left:${Math.random()*100}%;animation-duration:${(Math.random()*10+8).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s;`;document.body.appendChild(p);}
+// ── CONTINUOUS MUSIC ACROSS PAGES ──
+const audio = document.getElementById('bg-audio');
 let playing = false;
+
+// Restore position & state from previous page
+const savedTime = parseFloat(localStorage.getItem('songTime') || '0');
+const wasPlaying = localStorage.getItem('songPlaying') === 'true';
+if (!isNaN(savedTime)) audio.currentTime = savedTime;
+if (wasPlaying) {
+  audio.play().then(() => {
+    playing = true;
+    document.getElementById('play-btn').textContent = '⏸';
+  }).catch(() => {});
+}
+
+// Save position every 500ms so next page can resume
+setInterval(() => {
+  localStorage.setItem('songTime', audio.currentTime);
+  localStorage.setItem('songPlaying', String(!audio.paused));
+}, 500);
+
 function toggleMusic() {
-  const audio = document.getElementById('bg-audio');
   if (playing) {
     audio.pause();
+    localStorage.setItem('songPlaying', 'false');
     document.getElementById('play-btn').textContent = '▶';
   } else {
     audio.play();
+    localStorage.setItem('songPlaying', 'true');
     document.getElementById('play-btn').textContent = '⏸';
   }
   playing = !playing;

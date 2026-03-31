@@ -40,14 +40,35 @@ for(let i=0;i<12;i++){
   document.body.appendChild(p);
 }
 // Music toggle
+// ── CONTINUOUS MUSIC ACROSS PAGES ──
+const audio = document.getElementById('bg-audio');
 let playing = false;
+
+// Restore position & state from previous page
+const savedTime = parseFloat(localStorage.getItem('songTime') || '0');
+const wasPlaying = localStorage.getItem('songPlaying') === 'true';
+if (!isNaN(savedTime)) audio.currentTime = savedTime;
+if (wasPlaying) {
+  audio.play().then(() => {
+    playing = true;
+    document.getElementById('play-btn').textContent = '⏸';
+  }).catch(() => {});
+}
+
+// Save position every 500ms so next page can resume
+setInterval(() => {
+  localStorage.setItem('songTime', audio.currentTime);
+  localStorage.setItem('songPlaying', String(!audio.paused));
+}, 500);
+
 function toggleMusic() {
-  const audio = document.getElementById('bg-audio');
   if (playing) {
     audio.pause();
+    localStorage.setItem('songPlaying', 'false');
     document.getElementById('play-btn').textContent = '▶';
   } else {
     audio.play();
+    localStorage.setItem('songPlaying', 'true');
     document.getElementById('play-btn').textContent = '⏸';
   }
   playing = !playing;
